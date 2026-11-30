@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10110f">
+  <meta name="description" content="A hierarchical weekly demand forecast with prediction intervals grocery buyers used to cut perishable waste.">
+  <title>Weekly Demand Forecast — Nora Hale</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2310110f'/%3E%3Crect x='8' y='8' width='4' height='16' fill='%23e0b15a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header" data-header>
+    <a class="wordmark" href="index.html">Nora Hale<small>Data Scientist</small></a>
+    <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+      <span class="bars"></span>
+    </button>
+    <nav class="site-nav" id="site-menu" aria-label="Primary">
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li class="has-dropdown" data-dropdown>
+          <button class="dropdown-toggle" type="button" data-dropdown-toggle aria-expanded="false" aria-haspopup="true" aria-controls="project-menu">
+            Projects
+            <svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 4.2 L6 8 L9.8 4.2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+          </button>
+          <ul class="dropdown" id="project-menu">
+            <li>
+              <a href="churn-early-warning.html">
+                <span class="num">01</span>
+                <span><strong>Churn Early-Warning</strong><small>Flag accounts before they cancel</small></span>
+              </a>
+            </li>
+            <li>
+              <a href="weekly-demand-forecast.html" aria-current="page">
+                <span class="num">02</span>
+                <span><strong>Weekly Demand Forecast</strong><small>Intervals a buyer can plan against</small></span>
+              </a>
+            </li>
+            <li>
+              <a href="ticket-themes.html">
+                <span class="num">03</span>
+                <span><strong>Ticket Themes</strong><small>What customers repeat, week over week</small></span>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="content">
+    <article>
+      <header class="page-head">
+        <p class="kicker">Project 02 &nbsp;·&nbsp; Supply</p>
+        <h1>Weekly Demand Forecast</h1>
+        <p class="lede">Store-and-category forecasts with a range, so buyers could order perishables without guessing a single number.</p>
+      </header>
+      <dl class="metrics">
+        <div><dt>Horizon</dt><dd>2 weeks</dd></div>
+        <div><dt>Waste</dt><dd>−12%</dd></div>
+        <div><dt>Pilot</dt><dd>4 categories</dd></div>
+      </dl>
+      <div class="prose">
+        <h2>Problem</h2>
+        <p>A regional grocer ordered produce from last month’s average. Holidays and a hot week blew the plan, and what did not sell was written off. Buyers did not want a point forecast. They wanted a range they could defend.</p>
+        <h2>Approach</h2>
+        <p>I forecast weekly units by store and category, two weeks ahead, and reconciled the hierarchy so store totals still matched the category rollup. Holiday calendars and a simple weather feature sat next to recent sales. Every number shipped with an 80% prediction interval. The baseline on the same page was the trailing four-week average the buyers were already using.</p>
+        <h2>Outcome</h2>
+        <p>On the four pilot categories, waste fell 12% over the next quarter, with stockouts no worse than before. The Monday sheet shows the interval first and the point estimate second. Buyers order to the upper or lower band depending on shelf life, not to a false sense of precision.</p>
+        <ul class="stack">
+          <li>Python</li>
+          <li>pandas</li>
+          <li>LightGBM</li>
+          <li>SQL</li>
+        </ul>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note">Open to a hard problem with a real owner.</p>
+      <nav class="contact-links" aria-label="Contact">
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8.5h4V24h-4V8.5zM8.5 8.5h3.8v2.1h.05c.53-1 1.84-2.1 3.79-2.1 4.05 0 4.8 2.67 4.8 6.14V24h-4v-7.7c0-1.84-.03-4.2-2.56-4.2-2.56 0-2.95 2-2.95 4.06V24h-4V8.5z"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.73.5.7 5.53.7 11.8c0 4.99 3.24 9.22 7.73 10.71.57.1.77-.25.77-.55 0-.27-.01-1.16-.02-2.1-3.15.68-3.81-1.34-3.81-1.34-.52-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.74 2.65 1.24 3.3.95.1-.74.4-1.24.72-1.52-2.51-.29-5.16-1.26-5.16-5.59 0-1.23.44-2.24 1.16-3.03-.12-.29-.5-1.45.11-3.02 0 0 .95-.3 3.11 1.16a10.8 10.8 0 0 1 5.66 0c2.16-1.46 3.11-1.16 3.11-1.16.61 1.57.23 2.73.11 3.02.72.79 1.16 1.8 1.16 3.03 0 4.34-2.65 5.3-5.18 5.58.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.66.78.55A11.1 11.1 0 0 0 23.3 11.8C23.3 5.53 18.27.5 12 .5z"/></svg>
+          GitHub
+        </a>
+      </nav>
+    </div>
+  </footer>
+  <script src="main.js"></script>
+</body>
+</html>
